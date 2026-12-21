@@ -24,7 +24,7 @@
     "LICENSE"
   ],
   "bin": {
-    "dsh-auto-update": "./bin/dsh-auto-update.mjs"
+    "dsh-auto-update": "bin/dsh-auto-update.mjs"
   },
   "main": "./index.mjs",
   "exports": {
