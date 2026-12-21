@@ -1,5 +1,5 @@
 /**
- * dsh-version-manager — browser half.
+ * dsh-auto-update — browser half.
  *
  * A hand-written ModuleLoader bundle (no build step) contributing one
  * `settings.section`. Two-way parameter passing:
@@ -14,17 +14,17 @@
  * and failure hints from update logs.
  */
 window.__ModuleLoader__.load({
-  id: 'dsh-version-manager',
+  id: 'dsh-auto-update',
   factory: require => {
     const module = { exports: {} }
     const exports = module.exports
     const React = require('react')
     const { createElement: h, useState, useEffect, useRef, useCallback } = React
 
-    const NS = 'settings.versionManager'
+    const NS = 'settings.autoUpdate'
     const API = (() => {
-      try { return new URL('api/dsh-version-manager', document.baseURI).pathname }
-      catch { return '/api/dsh-version-manager' }
+      try { return new URL('api/dsh-auto-update', document.baseURI).pathname }
+      catch { return '/api/dsh-auto-update' }
     })()
     const inject = ['slots', 'locale']
 
@@ -70,7 +70,7 @@ window.__ModuleLoader__.load({
         restart: '重启',
         restartHint: '选版本线或切换版本 = 写入意图 + 重启 DSH；真正的替换在重启后的启动阶段执行，不会中断正在运行的脚本。重启会短暂断开会话；更新完成后页面会自动刷新，以加载新版本/新插件的完整功能。',
         restartCommand: '重启命令',
-        restartCommandHint: '自动探测结果，可用 ~/.dsh/version-manager/restart.json 覆盖',
+        restartCommandHint: '自动探测结果，可用 ~/.dsh/auto-update/restart.json 覆盖',
         failureHint: '上次更新失败？展开对应版本的日志查看原因。',
         idle: '空闲', running: '执行中', done: '完成', failed: '失败',
         saving: '保存中…', checking: '检测中…', restarting: '正在重启以应用…',
@@ -125,7 +125,7 @@ window.__ModuleLoader__.load({
         restart: 'Restart',
         restartHint: 'Selecting a line writes intent + restarts DSH; the real swap runs at boot, so no running script is interrupted. The page reloads automatically once the update finishes, so the new version/plugins are fully loaded.',
         restartCommand: 'Restart command',
-        restartCommandHint: 'Auto-detected; override with ~/.dsh/version-manager/restart.json',
+        restartCommandHint: 'Auto-detected; override with ~/.dsh/auto-update/restart.json',
         failureHint: 'Last update failed? Open the matching version log to see why.',
         idle: 'Idle', running: 'Running', done: 'Done', failed: 'Failed',
         saving: 'Saving…', checking: 'Checking…', restarting: 'Restarting…',
@@ -576,10 +576,10 @@ window.__ModuleLoader__.load({
 
     function apply(ctx) {
       const t = ctx.locale.bind(NS)
-      ctx.effect(() => ctx.locale.register(NS, { zh: DICT.zh, en: DICT.en }), 'version-manager: dictionaries')
+      ctx.effect(() => ctx.locale.register(NS, { zh: DICT.zh, en: DICT.en }), 'auto-update: dictionaries')
       ctx.slots.inject('settings.section', () => ctx.slots.register({
         name: 'settings.section',
-        id: 'version-manager',
+        id: 'auto-update',
         order: 40,
         label: () => t('nav'),
         locale: NS,

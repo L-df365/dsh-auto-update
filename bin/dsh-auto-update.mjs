@@ -1,5 +1,5 @@
 #!/usr/bin/env node
-// dsh-version-manager CLI. Loaded at DSH boot (`boot`) and runnable on demand.
+// dsh-auto-update CLI. Loaded at DSH boot (`boot`) and runnable on demand.
 // Two-way param passing: `scan` prints the compatibility report (script->page);
 // `select`/boot apply a chosen line (page->script). Not a systemd service.
 
@@ -139,7 +139,7 @@ async function main() {
 function showHelp() {
   process.stdout.write(`DSH 版本管理 —— 像普通软件一样的"检查更新"，附版本兼容管理与回退
 
-用法: dsh-version-manager <命令> [选项]
+用法: dsh-auto-update <命令> [选项]
 
 命令:
   scan|check        检测并输出 3 条版本线 + 插件兼容性（只读；脚本->设置页的传参）
@@ -188,6 +188,6 @@ function showHelp() {
 }
 
 main().catch((e) => {
-  process.stderr.write(`dsh-version-manager: ${e?.stack || e}\n`)
+  process.stderr.write(`dsh-auto-update: ${e?.stack || e}\n`)
   process.exitCode = 1
 })

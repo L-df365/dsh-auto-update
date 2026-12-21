@@ -4,7 +4,7 @@
 
 它不是常驻服务，而是随 DSH 启动执行一次的插件 + 一个可在设置页操作的脚本。
 
-> 包名 `dsh-auto-update`；内部技术标识（API 前缀 `dsh-version-manager`、状态目录 `~/.dsh/version-manager/`、CLI 命令名）为保持向后兼容而沿用了旧名，功能定位以本页为准。
+> 包名、CLI 命令名、API 前缀（`/api/dsh-auto-update`）、状态目录（`~/.dsh/auto-update/`）、cordis id 统一为 `dsh-auto-update`。旧版 `dsh-version-manager` 的状态目录会在首次启动时自动迁移到新目录，历史不丢。
 
 ## 核心原则（怎么理解这个插件）
 
@@ -42,7 +42,7 @@
 
 ## 状态文件都在哪
 
-统一在 `~/.dsh/version-manager/`：
+统一在 `~/.dsh/auto-update/`：
 
 | 文件 | 内容 |
 |---|---|
@@ -54,7 +54,7 @@
 | `update-logs/<版本>.log` | **按 DSH 版本命名**的更新日志，记录每次更新成功/失败原因 |
 | `history.jsonl` | **升级历史**（append-only）：每次版本变更一行，含时间/from/to/版本线/结果/失败原因；最多留 50 条 |
 | `incompatible.json` | 实测加载失败的插件版本标签（跳过这些版本，避免重复测试） |
-| `manager.log` | 插件自身的轻量运行轨迹 |
+| `auto-update.log` | 插件自身的轻量运行轨迹 |
 
 ## 回退怎么做（重要）
 
@@ -64,16 +64,16 @@
 2. 按 `backup.json` 里的清单还原三方插件版本与 bundle 启用列表（pnpm + `cordis.patch.yml`）；
 3. 重启 DSH 加载旧版本。
 
-触发方式：设置页「升级历史」里点某条的「恢复此版本」，或命令行 `dsh-version-manager rollback [版本]`（按具体版本号回退，和历史恢复同一路径）。更新失败时脚本会自动回退到更新前的版本。不再提供「上一版本」版本线——它和历史恢复重复。
+触发方式：设置页「升级历史」里点某条的「恢复此版本」，或命令行 `dsh-auto-update rollback [版本]`（按具体版本号回退，和历史恢复同一路径）。更新失败时脚本会自动回退到更新前的版本。不再提供「上一版本」版本线——它和历史恢复重复。
 
 手动查看/回退：
 
 ```bash
-VM=~/.dsh/version-manager
+VM=~/.dsh/auto-update
 cat $VM/backup.json                 # 看当前/上一版本
-dsh-version-manager backup          # 同上（格式化）
-dsh-version-manager rollback        # 回到上一版本
-dsh-version-manager rollback 0.2.3-alpha.2   # 回到指定版本
+dsh-auto-update backup          # 同上（格式化）
+dsh-auto-update rollback        # 回到上一版本
+dsh-auto-update rollback 0.2.3-alpha.2   # 回到指定版本
 ```
 
 ## 更新日志与失败提示
@@ -83,9 +83,9 @@ dsh-version-manager rollback 0.2.3-alpha.2   # 回到指定版本
 - 失败后：设置页「更新日志」区会列出各版本日志并标注失败，点「查看」展开原因。
 
 ```bash
-dsh-version-manager logs            # 列出各版本日志
-dsh-version-manager logs <版本>     # 看某个版本的日志
-dsh-version-manager logs prune      # 手动按版本清理，只留最新 N 份
+dsh-auto-update logs            # 列出各版本日志
+dsh-auto-update logs <版本>     # 看某个版本的日志
+dsh-auto-update logs prune      # 手动按版本清理，只留最新 N 份
 ```
 
 ## 升级历史
@@ -113,7 +113,7 @@ dsh-version-manager logs prune      # 手动按版本清理，只留最新 N 份
 **任何未知平台/自定义启动方式都能覆盖，无需改代码**。两种等价写法：
 
 ```jsonc
-// ~/.dsh/version-manager/restart.json
+// ~/.dsh/auto-update/restart.json
 {
   "restart": ["supervisorctl", "restart", "dsh-web"],  // 任意命令（argv 数组）
   "restartThen": ["supervisorctl", "start", "dsh-web"],// 可选：第二步
@@ -124,8 +124,8 @@ dsh-version-manager logs prune      # 手动按版本清理，只留最新 N 份
 
 ```bash
 # 或用环境变量（CI / 临时覆盖）
-DSH_RESTART_CMD="supervisorctl restart dsh-web" dsh-version-manager probe
-DSH_SUPERVISOR=pm2 dsh-version-manager probe        # 只跑指定 adapter
+DSH_RESTART_CMD="supervisorctl restart dsh-web" dsh-auto-update probe
+DSH_SUPERVISOR=pm2 dsh-auto-update probe        # 只跑指定 adapter
 ```
 
 `restart.json` / 环境变量优先级最高，跳过一切猜测；设置页会显示「自定义重启命令」。
@@ -137,16 +137,16 @@ DSH_SUPERVISOR=pm2 dsh-version-manager probe        # 只跑指定 adapter
 ## 常用命令
 
 ```bash
-dsh-version-manager scan        # 检测并输出 3 条线 + 插件兼容性（只读）
-dsh-version-manager status      # 当前状态
-dsh-version-manager line        # 查看默认版本线；line full 设置
-dsh-version-manager select full # 选线并重启（页面点按钮等价于此）
-dsh-version-manager apply full  # 直接执行某条线（调试用）
-dsh-version-manager probe       # 探测启动/重启方式
-dsh-version-manager restart     # 按探测结果重启
-dsh-version-manager autoupdate off   # 全选关：同时关掉 DSH 更新与插件更新
-dsh-version-manager dshupdate off    # 只关 DSH 更新（保留插件独立更新）
-dsh-version-manager pluginupdate off # 只关插件更新（保留 DSH 更新）
+dsh-auto-update scan        # 检测并输出 3 条线 + 插件兼容性（只读）
+dsh-auto-update status      # 当前状态
+dsh-auto-update line        # 查看默认版本线；line full 设置
+dsh-auto-update select full # 选线并重启（页面点按钮等价于此）
+dsh-auto-update apply full  # 直接执行某条线（调试用）
+dsh-auto-update probe       # 探测启动/重启方式
+dsh-auto-update restart     # 按探测结果重启
+dsh-auto-update autoupdate off   # 全选关：同时关掉 DSH 更新与插件更新
+dsh-auto-update dshupdate off    # 只关 DSH 更新（保留插件独立更新）
+dsh-auto-update pluginupdate off # 只关插件更新（保留 DSH 更新）
 ```
 
 所有命令支持 `--dry-run`（只演示，不真的安装/重启/写状态）。

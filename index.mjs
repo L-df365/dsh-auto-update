@@ -1,4 +1,4 @@
-// Cordis host half of dsh-version-manager.
+// Cordis host half of dsh-auto-update.
 //
 // Two responsibilities:
 //   1. Mount the same-origin JSON API consumed by the settings page (client.js)
@@ -17,10 +17,10 @@ import { API_PREFIX } from './lib/config.mjs'
 import { makeApiHandler } from './lib/http-api.mjs'
 import { spawnDetached } from './lib/detached.mjs'
 
-const name = 'version-manager'
+const name = 'auto-update'
 const inject = []
 const HERE = path.dirname(fileURLToPath(import.meta.url))
-const CLI = path.join(HERE, 'bin', 'dsh-version-manager.mjs')
+const CLI = path.join(HERE, 'bin', 'dsh-auto-update.mjs')
 
 let fired = false
 
@@ -31,7 +31,7 @@ function fireAutoUpdate() {
     // `boot` is the ONLY place a version swap runs. It always detects, then
     // acts on a settings-page pick or the autoUpdate strategy.
     // It runs in its own cgroup so the web restart it triggers cannot kill it.
-    spawnDetached([CLI, 'boot'], 'dsh-version-manager boot')
+    spawnDetached([CLI, 'boot'], 'dsh-auto-update boot')
   } catch {
     // Never break DSH boot because of the updater.
   }
@@ -46,9 +46,9 @@ function apply(ctx) {
       const handler = makeApiHandler()
       scoped.effect(
         () => server.register({ kind: 'prefix', path: API_PREFIX, handler }),
-        'version-manager: settings API',
+        'auto-update: settings API',
       )
-      ctx.logger?.info?.(`version-manager: settings API mounted at ${API_PREFIX}`)
+      ctx.logger?.info?.(`auto-update: settings API mounted at ${API_PREFIX}`)
     })
   } catch {
     // In a non-web composition there is no webServer; auto-update still works.
