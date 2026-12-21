@@ -4,6 +4,25 @@
   "description": "DSH 自动更新：每次启动自动检测并更新 DSH 与三方插件，实测兼容保活、失败自动回退。版本线/回退/历史为配套能力。",
   "type": "module",
   "keywords": ["dsh-plugin", "auto-update", "updater", "version-control", "compatibility", "settings"],
+  "license": "MIT",
+  "author": "L-df365",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/L-df365/dsh-auto-update.git"
+  },
+  "homepage": "https://github.com/L-df365/dsh-auto-update#readme",
+  "bugs": {
+    "url": "https://github.com/L-df365/dsh-auto-update/issues"
+  },
+  "files": [
+    "bin/",
+    "lib/",
+    "index.mjs",
+    "client.js",
+    "cordis.patch.yml",
+    "README.md",
+    "LICENSE"
+  ],
   "bin": {
     "dsh-auto-update": "./bin/dsh-auto-update.mjs"
   },
@@ -24,6 +43,6 @@
     "note": "Settings page passes params + triggers restart; boot runs npm install -g in its own cgroup so a web restart cannot interrupt it."
   },
   "engines": {
-    "node": ">=22.0.0"
+    "node": ">=26.13.1"
   }
 }

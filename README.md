@@ -153,10 +153,17 @@ dsh-auto-update pluginupdate off # 只关插件更新（保留 DSH 更新）
 
 ## 安装
 
+在 DSH profile 目录里直接安装：
+
+```bash
+pnpm add --save-exact dsh-auto-update
+```
+
+也可从源码安装（尚未发布到 npm 或需要改代码时）：
+
 ```bash
 git clone https://github.com/L-df365/dsh-auto-update.git
 cd dsh-auto-update
-# 在你的 DSH profile 里以 file: 依赖安装（版本号见 package.json）
 pnpm add --save-exact file:$PWD
 ```
 
