@@ -4,7 +4,7 @@
 
 它不是常驻服务，而是随 DSH 启动执行一次的插件 + 一个可在设置页操作的脚本。
 
-> 包名、CLI 命令名、API 前缀（`/api/dsh-auto-update`）、状态目录（`~/.dsh/auto-update/`）、cordis id 统一为 `dsh-auto-update`。旧版 `dsh-version-manager` 的状态目录会在首次启动时自动迁移到新目录，历史不丢。
+> 包名、CLI 命令名、API 前缀（`/api/dsh-auto-update`）、状态目录（`~/.dsh/auto-update/`）、cordis id 统一为 `dsh-auto-update`。早期版本的状态目录若仍存在，会在首次启动时自动迁移到新目录，历史不丢。
 
 ## 核心原则（怎么理解这个插件）
 
@@ -131,7 +131,7 @@ DSH_SUPERVISOR=pm2 dsh-auto-update probe        # 只跑指定 adapter
 `restart.json` / 环境变量优先级最高，跳过一切猜测；设置页会显示「自定义重启命令」。
 
 同理，Node/npm/DSH 的路径也从运行中的 `process.execPath` 与 nvm 布局推断
-（可用 `DSH_VM_NODE_ROOT` 覆盖），不再写死 `/home/oem/.nvm/...`，换机器或
+（可用 `DSH_VM_NODE_ROOT` 覆盖），不再写死任何具体机器的 nvm 路径，换机器或
 换 Node 版本无需改代码。
 
 ## 常用命令
