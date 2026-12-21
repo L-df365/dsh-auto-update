@@ -156,7 +156,7 @@ dsh-auto-update pluginupdate off # 只关插件更新（保留 DSH 更新）
 在 DSH profile 目录里直接安装：
 
 ```bash
-pnpm add --save-exact dsh-auto-update
+pnpm add --save-exact @l-df365/dsh-auto-update
 ```
 
 也可从源码安装（尚未发布到 npm 或需要改代码时）：
@@ -168,6 +168,8 @@ pnpm add --save-exact file:$PWD
 ```
 
 安装后重启 DSH 即可：插件在每次启动时自动检测，设置页中会出现「自动更新」分区。本插件当前版本 **2.1.0**。
+
+> npm 包名为 `@l-df365/dsh-auto-update`（无 scope 的 `dsh-auto-update` 与已有包 `dsh-autoupdate` 过于相似，被 npm 拒绝注册）。CLI 命令仍是 `dsh-auto-update`，内部标识、API 路径、状态目录都不带 scope，安装方式之外的东西不受影响。
 
 ## 环境注意
 

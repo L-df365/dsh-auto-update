@@ -1,5 +1,5 @@
 {
-  "name": "dsh-auto-update",
+  "name": "@l-df365/dsh-auto-update",
   "version": "2.1.0",
   "description": "DSH 自动更新：每次启动自动检测并更新 DSH 与三方插件，实测兼容保活、失败自动回退。版本线/回退/历史为配套能力。",
   "type": "module",
