@@ -1,0 +1,6 @@
+# Register the version manager so DSH loads it on boot.
+# The plugin's apply() fires one detached, one-shot update process and returns;
+# it registers no services, so a DSH update can truncate it safely.
+- insert:
+    - id: dsh-version-manager
+      name: dsh-version-manager

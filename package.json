@@ -1,0 +1,29 @@
+{
+  "name": "dsh-auto-update",
+  "version": "2.0.0",
+  "description": "DSH 自动更新：每次启动自动检测并更新 DSH 与三方插件，实测兼容保活、失败自动回退。版本线/回退/历史为配套能力。",
+  "type": "module",
+  "keywords": ["dsh-plugin", "auto-update", "updater", "version-manager", "compatibility", "settings"],
+  "bin": {
+    "dsh-version-manager": "./bin/dsh-version-manager.mjs"
+  },
+  "main": "./index.mjs",
+  "exports": {
+    ".": "./index.mjs",
+    "./client": "./client.js",
+    "./cli": "./bin/dsh-version-manager.mjs",
+    "./package.json": "./package.json"
+  },
+  "dsh": {
+    "bundle": { "patch": "./cordis.patch.yml" },
+    "client": {
+      "inject": ["slots", "locale"],
+      "platform": "web"
+    },
+    "role": "version-manager",
+    "note": "Settings page passes params + triggers restart; boot runs npm install -g in its own cgroup so a web restart cannot interrupt it."
+  },
+  "engines": {
+    "node": ">=22.0.0"
+  }
+}

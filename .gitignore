@@ -1,0 +1,9 @@
+# Runtime state (never commit)
+*.log
+node_modules/
+.DS_Store
+
+# Local override / secrets
+restart.json
+*.local
+.npmrc
