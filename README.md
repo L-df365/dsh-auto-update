@@ -151,7 +151,18 @@ dsh-auto-update pluginupdate off # 只关插件更新（保留 DSH 更新）
 
 所有命令支持 `--dry-run`（只演示，不真的安装/重启/写状态）。
 
+## 安装
+
+```bash
+git clone https://github.com/L-df365/dsh-auto-update.git
+cd dsh-auto-update
+# 在你的 DSH profile 里以 file: 依赖安装（版本号见 package.json）
+pnpm add --save-exact file:$PWD
+```
+
+安装后重启 DSH 即可：插件在每次启动时自动检测，设置页中会出现「自动更新」分区。本插件当前版本 **2.1.0**。
+
 ## 环境注意
 
-- 必须使用 v26 工具链 `/home/oem/.nvm/versions/node/v26.13.1`：dsh@0.3.x 要求 node `>=26.13.1`。脚本内已固定 PATH 到该目录。
-- npm / pnpm 镜像已在 `~/.npmrc` 配为 `registry.npmmirror.com`，无需额外设置。
+- 需要能运行 DSH 的 Node 版本（dsh@0.3.x 要求 node `>=26.13.1`）。脚本从当前 `process.execPath` 和 nvm 布局自动推断 Node/npm 前缀，可用 `DSH_VM_NODE_ROOT` 覆盖，**不写死任何机器路径**；换机器或换 Node 版本无需改代码。
+- 网络慢时可自行在 `~/.npmrc` 配镜像（例如 `registry.npmmirror.com`）；脚本不强制特定镜像，也不依赖任何加速器。
