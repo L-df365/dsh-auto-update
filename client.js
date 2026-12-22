@@ -14,7 +14,7 @@
  * and failure hints from update logs.
  */
 window.__ModuleLoader__.load({
-  id: 'dsh-auto-update',
+  id: '@l-df365/dsh-auto-update',
   factory: require => {
     const module = { exports: {} }
     const exports = module.exports

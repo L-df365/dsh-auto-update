@@ -48,7 +48,7 @@ pnpm add --save-exact file:$PWD
 
 安装后重启 DSH 即可：插件在每次启动时自动检测，设置页中会出现「自动更新」分区。
 
-> 无 scope 的 `dsh-auto-update` 与已有包 `dsh-autoupdate` 过于相似，被 npm 防混淆机制拒绝注册，因此 npm 包名带 `@l-df365/` scope。CLI 命令、内部标识、API 路径、状态目录均不带 scope，安装方式之外的东西不受影响。
+> 无 scope 的 `dsh-auto-update` 与已有包 `dsh-autoupdate` 过于相似，被 npm 防混淆机制拒绝注册，因此 npm 包名带 `@l-df365/` scope。按 DSH 的客户端加载约定，`cordis.patch.yml` 的 `name` 与 `client.js` 的模块 `id` 必须与包名完全一致，故这两处也带 scope；CLI 命令、API 路径、状态目录等内部标识仍不带 scope。
 >
 > 早期版本（`dsh-version-manager`）的状态目录会在首次启动时自动迁移到 `~/.dsh/auto-update/`，历史不丢。
 
